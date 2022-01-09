@@ -1,1 +1,0 @@
-Welcome to the node-samp wiki!
