@@ -3,7 +3,6 @@
 Предварительные требования:
 <ul>
     <li><a href="https://nodejs.org/en/download/">Node.js</a> >= 16.13.2</li>
-    <li><a href="https://git-scm.com/">Git</a></li>
 </ul>
 
 Установка и старт на TypeScript:
