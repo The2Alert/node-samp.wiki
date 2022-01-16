@@ -3,6 +3,7 @@
 Предварительные требования:
 <ul>
     <li><a href="https://nodejs.org/en/download/">Node.js</a> >= 16.13.2</li>
+    <li><a href="https://www.npmjs.com/">npm</a> >= 8.1.2</li>
 </ul>
 
 Установка и старт на TypeScript:
