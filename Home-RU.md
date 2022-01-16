@@ -1,3 +1,6 @@
 > Language: [English](Home), **Russian**
-<br />
-Документация скоро будет составлена!
+
+## Навигация
+<ul>
+    <li><a href="Getting-Started-RU">Начало работы</a></li>
+</ul>
