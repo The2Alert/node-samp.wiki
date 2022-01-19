@@ -12,4 +12,5 @@
 ## Навигация
 <ul>
     <li><a href="Getting-Started-RU">Начало работы</a></li>
+    <li><a href="Configuration-RU">Конфигурация</a></li>
 </ul>
