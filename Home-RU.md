@@ -13,4 +13,5 @@
 <ul>
     <li><a href="Getting-Started-RU">Начало работы</a></li>
     <li><a href="Configuration-RU">Конфигурация</a></li>
+    <li><a href="Command-Line-Interface-RU">Интерфейс командной строки (CLI)</a></li>
 </ul>
