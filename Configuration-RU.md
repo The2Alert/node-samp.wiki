@@ -224,6 +224,33 @@
         <td>300000</td>
         <td>Используйте, чтобы задать, как часто будет обновляться значение подключений cookie.</td>
     </tr>
+    <tr>
+        <td>sleep</td>
+        <td>number</td>
+        <td>5</td>
+        <td>Время в миллисекундах, на протяжении которого основной sa-mp и raknet сетевой поток будет "спать" (ничего не делать во время каждого цикла синхронизации).</td>
+    </tr>
+    <tr>
+        <td>connCookies</td>
+        <td>boolean</td>
+        <td>true</td>
+        <td>Если задан false, это отключит систему подключений cookie, добавленную в 0.3.7.</td>
+    </tr>
+    <tr>
+        <td>cookieLogging</td>
+        <td>boolean</td>
+        <td>true</td>
+        <td>Если задан false, это отключит логирование cookies, запрошенных вновь подключившимися игроками.</td>
+    </tr>
+    <tr>
+        <td>nodeOptions</td>
+        <td>string</td>
+        <td></td>
+        <td>
+            Node.js опции.<br />
+            <a href="https://nodejs.org/api/cli.html">Подробнее...</a>
+        </td>
+    </tr>
 </table>
 <p>Пример:</p>
 
