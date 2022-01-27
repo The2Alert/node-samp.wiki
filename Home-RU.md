@@ -16,7 +16,7 @@
     <li><a href="Command-Line-Interface-RU">Интерфейс командной строки (CLI)</a></li>
     <li><a href="Examples-RU">Примеры</a></li>
     <li><a href="Player-Commands-RU">Команды игрока</a></li>
-    <li><a href="Player-Keys-RU">Клавиши игрока</a></li>
+    <li><a href="Keyboard-RU">Клавиатура</a></li>
     <li><a href="Dialogs-RU">Диалоги</a></li>
     <li><a href="Groups-RU">Группы</a></li>
     <li><a href="Context-API-RU">Context API</a></li>
