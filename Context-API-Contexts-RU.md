@@ -117,3 +117,39 @@ export class B extends GameMode.Context {
     }
 }
 ```
+
+<p>Вывод:</p>
+
+```
+[Mode] Init!
+[Mode] 2 + 3 = 5;
+[Mode][B] Init!
+[Mode][B] 3 * 4 = 12;
+[Mode][A] Init!
+[Mode][A] 12 - 7 = 5;
+```
+
+<p>Импорт возможен без передачи аргументов <code>() => A</code>:</p>
+<p>Убедитесь, что включён флаг компиляции <code>"emitDecoratorMetadata": true</code>!</p>
+
+```typescript
+import {GameMode} from "@sa-mp/core";
+import {Context, Import} from "@sa-mp/decorators";
+import {A} from "./a.gtx";
+import {B} from "./b.gtx";
+
+@Context([A, B])
+export class Mode extends GameMode.Context {
+    @Import()
+    public readonly a: A;
+
+    public onInit(): void {
+        console.log("[Mode] Init!");
+        console.log(`[Mode] 2 + 3 = ${this.a.plus(2, 3)};`);
+    }
+
+    public multi(a: number, b: number): number {
+        return a * b;
+    }
+}
+```
