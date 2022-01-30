@@ -15,5 +15,4 @@
     <li><a href="Context-API-Getting-Started-RU">Начало работы</a></li>
     <li><a href="Context-API-Contexts-RU">Контексты</a></li>
     <li><a href="Context-API-Services-RU">Сервисы</a></li>
-    <li><a href="Context-API-Extensions-RU">Расширения</a></li>
 </ul>
