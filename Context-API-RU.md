@@ -15,4 +15,6 @@
     <li><a href="Context-API-Getting-Started-RU">Начало работы</a></li>
     <li><a href="Context-API-Contexts-RU">Контексты</a></li>
     <li><a href="Context-API-Services-RU">Сервисы</a></li>
+    <li><a href="Context-API-GameMode-RU">Игровой режим</a></li>
+    <li><a href="Context-API-Player-RU">Игрок</a></li>
 </ul>
