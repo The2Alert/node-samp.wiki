@@ -153,3 +153,95 @@ export class Mode extends GameMode.Context {
     }
 }
 ```
+
+<h2>Обработчики событий контекста</h2>
+<p>Пример:</p>
+
+```typescript
+import {GameMode} from "@sa-mp/core";
+import {Context} from "@sa-mp/decorators";
+
+@Context()
+export class Mode extends GameMode.Context {
+    public handleContextCreate(): void {
+        super.handleContextCreate();
+        console.log("handleContextCreate");
+    }
+
+    public handleContextDestroy(): void {
+        super.handleContextDestroy();
+        console.log("handleContextDestroy");
+    }
+}
+```
+
+<p>Где <code>handleContextCreate</code> - обработчик создания контекста, <code>handleContextDestroy</code> - обработчик уничтожения контекста.</p>
+
+<h2>Замороженные контексты</h2>
+<p><b>Замороженный контекст</b> - это контекст, у которого не вызываются события.</p>
+<p>Заморозка распространяется на дочерние контексты.</p>
+<p>Есть 2 способа заморозить контекст:</p>
+<h3>1 Способ</h3>
+<p>Использовать предоставляемую функциональность:</p>
+
+```typescript
+import {GameMode} from "@sa-mp/core";
+import {Context, Import} from "@sa-mp/decorators";
+import {A} from "./a.gtx";
+import {B} from "./b.gtx";
+
+@Context([A, B])
+export class Mode extends GameMode.Context {
+    @Import()
+    public readonly a: A;
+
+    public handleContextCreate(): void {
+        super.handleContextCreate();
+        this.freeze();
+    }
+
+    public onInit(): void {
+        console.log("[Mode] Init!");
+        console.log(`[Mode] 2 + 3 = ${this.a.plus(2, 3)};`);
+    }
+
+    public multi(a: number, b: number): number {
+        return a * b;
+    }
+}
+```
+
+<p>Где <code>freeze</code> - это метод, который замораживает контекст.</p>
+<p>Чтобы разморозить контекст, используйте метод <code>unfreeze</code>.</p>
+<p>Вывод будет пустым.</p>
+<h3>2 Способ</h3>
+<p>Переопределение метода проверяющего, замороженный ли контекст:</p>
+
+```typescript
+import {GameMode} from "@sa-mp/core";
+import {Context, Import} from "@sa-mp/decorators";
+import {A} from "./a.gtx";
+import {B} from "./b.gtx";
+
+@Context([A, B])
+export class Mode extends GameMode.Context {
+    @Import()
+    public readonly a: A;
+
+    public isFrozen(): boolean {
+        return true;
+    }
+
+    public onInit(): void {
+        console.log("[Mode] Init!");
+        console.log(`[Mode] 2 + 3 = ${this.a.plus(2, 3)};`);
+    }
+
+    public multi(a: number, b: number): number {
+        return a * b;
+    }
+}
+```
+
+<p>Где <code>isFrozen</code> - это метод, проверяющий заморожен ли контекст.</p>
+<p>Вывод будет пустым.</p>
