@@ -245,3 +245,4 @@ export class Mode extends GameMode.Context {
 
 <p>Где <code>isFrozen</code> - это метод, проверяющий заморожен ли контекст.</p>
 <p>Вывод будет пустым.</p>
+<p>Чтобы проверить, заморожен ли контекст и его родители, используйте метод <code>isFrozenStrict</code>.</p>
