@@ -246,3 +246,41 @@ export class Mode extends GameMode.Context {
 <p>Где <code>isFrozen</code> - это метод, проверяющий заморожен ли контекст.</p>
 <p>Вывод будет пустым.</p>
 <p>Чтобы проверить, заморожен ли контекст и его родители, используйте метод <code>isFrozenStrict</code>.</p>
+
+<h2>Цикл событий контекста</h2>
+<p>В контексте доступны 6 методов цикла событий <code>setTimeout</code>, <code>clearTimeout</code>, <code>setInterval</code>, <code>clearInterval</code>, <code>setImmediate</code> и <code>clearImmediate</code>.</p>
+<p>Отличия от обычного цикла событий:</p>
+<ul>
+    <li><b>Не выполняется</b>, когда контекст замороженный.</li>
+    <li><b>Очищается</b>, когда контекст уничтожается.</li>
+</ul>
+<p><b>Это является дополнительным функционалом для контекстов!</b></p>
+<p>Пример:</p>
+
+```typescript
+import {GameMode, Rcon} from "@sa-mp/core";
+import {Context} from "@sa-mp/decorators";
+
+@Context()
+export class Mode extends GameMode.Context {
+    public handleContextCreate(): void {
+        super.handleContextCreate();
+        console.log("[Mode] handleContextCreate");
+    }
+
+    public handleContextDestroy(): void {
+        console.log("[Mode] handleContextDestroy");
+        super.handleContextDestroy();
+    }
+
+    public onInit(): void {
+        console.log("[Mode] Init!");
+        this.setInterval(() => console.log("[Mode] 1s"), 1000);
+        this.setTimeout(() => Rcon.send("exit"), 3000);
+    }
+
+    public onExit(): void {
+        console.log("[Mode] Exit!");
+    }
+}
+```
