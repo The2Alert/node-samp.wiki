@@ -60,3 +60,46 @@ Player.Factory.create(ModePlayer, {gamemodeFactory});
         <td>Использовать ли обработчики событий ответов с диалогов.</td>
     </tr>
 </table>
+<h2>Создание контекста</h2>
+<p>Пример:</p>
+
+```typescript
+// mode.pctx.ts
+import {Player} from "@sa-mp/core";
+import {Context, Import, ImportService} from "@sa-mp/decorators";
+import {Mode} from "./mode.gctx";
+import {ModePlayerService} from "./mode.psv";
+
+@Context({
+    services: [ModePlayerService]
+})
+export class ModePlayer extends Player.Context {
+    @Import()
+    public readonly mode: Mode;
+
+    @ImportService()
+    public readonly modeService: ModePlayerService;
+
+    public onConnect(): void {
+        this.send(`Hello, ${this}!`);
+        this.send(`7 - 5 = ${this.mode.minus(7, 5)};`);
+        this.send(`3 + 4 = ${this.modeService.sum(3, 4)};`);
+    }
+}
+```
+
+<h2>Создание сервиса</h2>
+<p>Пример:</p>
+
+```typescript
+// mode.psv.ts
+import {Player} from "@sa-mp/core";
+import {Service} from "@sa-mp/decorators";
+
+@Service()
+export class ModePlayerService extends Player.Service {
+    public sum(a: number, b: number): number {
+        return a + b;
+    }
+}
+```
