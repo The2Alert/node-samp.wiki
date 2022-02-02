@@ -64,4 +64,18 @@
         </p>
         <br />
     </li>
+    <li>
+        <code>amx.removePublic(eventName: string): boolean</code><br />
+        <p>Удаляет слушателей публичных функций.</p>
+        <b>Аргументы:</b>
+        <ul>
+            <li><code>eventName</code> - имя публичной функции.</li>
+        </ul>
+        <p>
+            <b>Возвращаемое значение:</b>
+            <br />
+            Возвращается <code>true</code>, если слушатели были удалены, иначе <code>false</code>.
+        </p>
+        <br />
+    </li>
 </ol>
