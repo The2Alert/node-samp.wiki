@@ -1,5 +1,7 @@
 [Главная](Home-RU) **▸ AMX API**
 
+<h2>Определение</h2>
+<p><b>AMX</b> - Pawn Abstract Machine (for the Pawn language).</p>
 <h2>Функции</h2>
 <ol>
     <li>
@@ -79,3 +81,11 @@
         <br />
     </li>
 </ol>
+<h2>Примеры:</h2>
+<p>Вызов нативной функции:</p>
+
+```typescript
+import * as amx from "@sa-mp/amx";
+
+amx.callNative("SendRconCommand", "s", "cmdlist");
+```
