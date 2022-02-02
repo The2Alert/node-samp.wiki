@@ -157,3 +157,24 @@ export class ModePlayer extends Player.Context {
     }
 }
 ```
+
+<h2>Создание обработчиков событий клавиатуры</h2>
+<p>Пример:</p>
+
+```typescript
+import {Keys, Player} from "@sa-mp/core";
+import {Context, Key} from "@sa-mp/decorators";
+
+@Context()
+export class ModePlayer extends Player.Context {
+    @Key(Keys.YES)
+    public handleYes(): void {
+        this.send("[Y]", 0xfcba03AA);
+    }
+
+    @Key(Keys.NO)
+    public handleNo(): void {
+        this.send("[N]", 0xfcba03AA);
+    }
+}
+```
