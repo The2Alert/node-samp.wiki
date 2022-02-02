@@ -48,13 +48,14 @@
                 <code>paramTypes</code> - типы параметров функции.<br />
                 Типы параметров:
                 <ul>
-                    <li><code>i</code> - .</li>
-                    <li><code>f</code> - .</li>
-                    <li><code>s</code> - .</li>
-                    <li><code>a</code> - .</li>
-                    <li><code>v</code> - .</li>
+                    <li><code>i</code> - целое число.</li>
+                    <li><code>f</code> - число с плавающей точкой.</li>
+                    <li><code>s</code> - строка.</li>
+                    <li><code>a</code> - массив целых чисел.</li>
+                    <li><code>v</code> - массив чисел с плавающей точкой.</li>
                 </ul>
             </li>
+            <li><code>callback</code> - функция, которая вызывается, когда вызывается публичная функция.</li>
         </ul>
     </li>
 </ol>
