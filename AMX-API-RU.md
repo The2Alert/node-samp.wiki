@@ -44,6 +44,17 @@
         <b>Аргументы:</b>
         <ul>
             <li><code>eventName</code> - имя публичной функции.</li>
+            <li>
+                <code>paramTypes</code> - типы параметров функции.<br />
+                Типы параметров:
+                <ul>
+                    <li><code>i</code> - .</li>
+                    <li><code>f</code> - .</li>
+                    <li><code>s</code> - .</li>
+                    <li><code>a</code> - .</li>
+                    <li><code>v</code> - .</li>
+                </ul>
+            </li>
         </ul>
     </li>
 </ol>
