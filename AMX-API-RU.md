@@ -12,18 +12,38 @@
                 <code>paramTypes</code> - типы параметров функции.<br />
                 Типы параметров:
                 <ul>
-                    <li><code>i</code> - Целое число.</li>
-                    <li><code>f</code> - Число с плавающей точкой.</li>
-                    <li><code>s</code> - Строка.</li>
-                    <li><code>a</code> - Массив целых чисел.</li>
-                    <li><code>v</code> - Массив чисел с плавающей точкой.</li>
-                    <li><code>I</code> - Ссылка на целое число.</li>
-                    <li><code>F</code> - Ссылка на число с плавающей точкой.</li>
-                    <li><code>S</code> - Ссылка на строку.</li>
-                    <li><code>A</code> - Ссылка на массив целых чисел.</li>
-                    <li><code>V</code> - Ссылка на массив чисел с плавающей точкой.</li>
+                    <li><code>i</code> - целое число.</li>
+                    <li><code>f</code> - число с плавающей точкой.</li>
+                    <li><code>s</code> - строка.</li>
+                    <li><code>a</code> - массив целых чисел.</li>
+                    <li><code>v</code> - массив чисел с плавающей точкой.</li>
+                    <li><code>I</code> - ссылка на целое число.</li>
+                    <li><code>F</code> - ссылка на число с плавающей точкой.</li>
+                    <li><code>S</code> - ссылка на строку.</li>
+                    <li><code>A</code> - ссылка на массив целых чисел.</li>
+                    <li><code>V</code> - ссылка на массив чисел с плавающей точкой.</li>
                 </ul>
             </li>
+            <li><code>...params</code> - значения параметров функции.</li>
+        </ul>
+        <p>
+            <b>Возвращаемое значение:</b>
+            <br />
+            Возвращаемое <code>retval</code> и ссылочные значения.
+        </p>
+        <br />
+    </li>
+    <li>
+        <code>amx.callNativeInFloat(name: string, paramTypes: string, ...params: (number | string | number[])[]): {retval: number} & Array&lt;number | string | number[]&gt;</code><br />
+        <p>Аналогичено функции <code>callNative</code>, за исключением того, что возвращается число с плавающей точкой.</p>
+        <br />
+    </li>
+    <li>
+        <code>amx.onPublicCall(eventName: string, paramTypes: string, callback: (...params: (number | string | number[])[]) => number | void): {paramTypes: string, callback: Function}</code><br />
+        <p>Регистрирует слушателя публичной функции.</p>
+        <b>Аргументы:</b>
+        <ul>
+            <li><code>eventName</code> - имя публичной функции.</li>
         </ul>
     </li>
 </ol>
