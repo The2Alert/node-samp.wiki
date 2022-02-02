@@ -1,5 +1,5 @@
 <ul>
-    <li><a href="Getting-Started">Getting started</a></li>
+    <li><a href="Getting-Started">Getting started</a> [<a href="Getting-Started-RU">RU</a>]</li>
     <li><a href="Configuration">Configuration</a></li>
     <li><a href="Command-Line-Interface">Command line interface (CLI)</a></li>
     <li><a href="Examples">Examples</a></li>
