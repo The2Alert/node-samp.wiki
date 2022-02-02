@@ -162,6 +162,7 @@ export class ModePlayer extends Player.Context {
 <p>Пример:</p>
 
 ```typescript
+// mode.pctx.ts
 import {Keys, Player} from "@sa-mp/core";
 import {Context, Key} from "@sa-mp/decorators";
 
@@ -175,6 +176,76 @@ export class ModePlayer extends Player.Context {
     @Key(Keys.NO)
     public handleNo(): void {
         this.send("[N]", 0xfcba03AA);
+    }
+}
+```
+
+<h2>Создание обработчиков событий ответов с диалогов</h2>
+<p>Пример:</p>
+
+```typescript
+// mode.pctx.ts
+import {Dialog, DialogResponse, DialogStyles, Player} from "@sa-mp/core";
+import {Context, DialogRes} from "@sa-mp/decorators";
+
+@Context()
+export class ModePlayer extends Player.Context {
+    public static readonly genderDialog = new Dialog({
+        style: DialogStyles.MSGBOX,
+        caption: "Gender",
+        info: " ",
+        buttons: ["Male", "Female"]
+    });
+
+    public static readonly ageDialog = new Dialog({
+        style: DialogStyles.INPUT,
+        caption: "Age",
+        info: " ",
+        buttons: ["Ok"]
+    });
+
+    public static readonly passwordDialog = new Dialog({
+        style: DialogStyles.PASSWORD,
+        caption: "Password",
+        info: " ",
+        buttons: ["Ok"]
+    });
+
+    public static readonly infoDialog = new Dialog({
+        style: DialogStyles.MSGBOX,
+        caption: "Info",
+        info: " ",
+        buttons: ["Ok"]
+    });
+
+    public gender: boolean;
+    public age: number;
+    public password: string;
+
+    public onConnect(): void {
+        this.dialog(ModePlayer.genderDialog);
+    }
+
+    @DialogRes(ModePlayer.genderDialog)
+    public handleGender({response}: DialogResponse): void {
+        this.gender = response;
+        this.dialog(ModePlayer.ageDialog);
+    }
+
+    @DialogRes(ModePlayer.ageDialog)
+    public handleAge({inputText}: DialogResponse): void {
+        this.age = Number(inputText);
+        this.dialog(ModePlayer.passwordDialog);
+    }
+
+    @DialogRes(ModePlayer.passwordDialog)
+    public handlePassword({inputText}: DialogResponse): void {
+        this.password = inputText;
+        let info: string = `Gender: ${this.gender ? "Male" : "Female"}.\n`;
+        info += `Age: ${this.age}.\n`;
+        info += `Password: ${this.password}.`;
+        ModePlayer.infoDialog.info = info;
+        this.dialog(ModePlayer.infoDialog);
     }
 }
 ```
