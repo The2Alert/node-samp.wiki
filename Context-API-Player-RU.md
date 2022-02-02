@@ -103,3 +103,57 @@ export class ModePlayerService extends Player.Service {
     }
 }
 ```
+
+<h2>Создание команды</h2>
+<p>Пример:</p>
+
+```typescript
+// mode.pctx.ts
+import {CommandList, Player} from "@sa-mp/core";
+import {Alt, Command, Context, Param, ParamInt, ParamNumber, ParamString} from "@sa-mp/decorators";
+
+@Context()
+export class ModePlayer extends Player.Context {
+    @Command("spawn", "Spawn.")
+    @Alt("s", "sn")
+    public spawnPlayer(): void {
+        this.spawn();
+    }
+
+    @Command("pos", "Set position.")
+    @Alt("p")
+    public setPosition(@ParamNumber("x") x: number, @Param("y") y: number, @Param("z") z: number): void {
+        this.pos = {x, y, z};
+    }
+
+    @Command("weather", "Set weather.")
+    public setWeather(@ParamInt("weather") weather: number): void {
+        this.weather = weather;
+    }
+
+    @Command("send", "Send message.")
+    public sendMessage(@ParamString("message") message: string): void {
+        this.sendToAll(message);
+    }
+
+    public onCommandInvalid(): boolean {
+        this.send("[Error]{FFFFFF} Command invalid.", 0xe04010AA);
+        return true;
+    }
+
+    public onCommandNotFound(name: string): boolean {
+        this.send(`[Error]{FFFFFF} Command {dbce12}${name}{FFFFFF} not found.`, 0xe04010AA);
+        return true;
+    }
+
+    public onCommandParamsMismatch(cmdList: CommandList): boolean {
+        if(cmdList.desc) {
+            this.send(cmdList.desc, 0xdbdbdbAA);
+            this.send();
+        }
+        for(const cmd of cmdList)
+            this.send(`{b3afaf}/${cmd.name} {dbce12}${cmd.params.map(({name, type}) => `<${name}: ${Player.command.paramTypeNames[type]}>`).join(" ")}`);
+        return true;
+    }
+}
+```
