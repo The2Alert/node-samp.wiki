@@ -6,7 +6,7 @@ Preliminary requirements:
     <li><a href="https://www.npmjs.com/">npm</a> >= <code>8.1.2</code></li>
 </ul>
 
-Installation and start on TypeScript:
+Installation and start in TypeScript:
 ```
 git clone https://github.com/dev2alert/node-samp-starter.git my-server
 cd ./my-server
