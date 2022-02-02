@@ -89,3 +89,18 @@ import * as amx from "@sa-mp/amx";
 
 amx.callNative("SendRconCommand", "s", "cmdlist");
 ```
+
+<p>Создание слушателя публичной функции:</p>
+
+```typescript
+import * as amx from "@sa-mp/amx";
+
+amx.onPublicCall("OnGameModeInit", "", () => {
+    console.log("Init!");
+});
+
+amx.onPublicCall("OnPlayerConnect", "i", (playerid) => {
+    const [name] = amx.callNative("GetPlayerName", "iSi", playerid, 24, 24);
+    amx.callNative("SendClientMessage", "iis", playerid, 0xe6b710AA, `Hello, ${name}[${playerid}]!`);
+});
+```
