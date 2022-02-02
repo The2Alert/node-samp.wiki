@@ -15,7 +15,6 @@
     <li><a href="Configuration-RU">Конфигурация</a></li>
     <li><a href="Command-Line-Interface-RU">Интерфейс командной строки (CLI)</a></li>
     <li><a href="Examples-RU">Примеры</a></li>
-    <li><a href="Plugins-RU">Плагины</a></li>
     <li><a href="Player-Commands-RU">Команды игрока</a></li>
     <li><a href="Keyboard-RU">Клавиатура</a></li>
     <li><a href="Dialogs-RU">Диалоги</a></li>
