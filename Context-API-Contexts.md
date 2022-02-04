@@ -130,7 +130,7 @@ export class B extends GameMode.Context {
 ```
 
 <p>Import is possible without passing arguments <code>() => A</code>:</p>
-<p>Make sure that the compilation flag <code>"emitDecoratorMetadata" is enabled: true</code>!</p>
+<p>Make sure that the compilation flag <code>"emitDecoratorMetadata": true</code> is enabled!</p>
 
 ```typescript
 import {GameMode} from "@sa-mp/core";
