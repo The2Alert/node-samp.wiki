@@ -71,7 +71,7 @@ The server configuration can be defined:
     <tr>
         <td>pluginsPath</td>
         <td>string</td>
-        <td>.</td>
+        <td>./plugins</td>
         <td>The path to the plugins folder.</td>
     </tr>
     <tr>
