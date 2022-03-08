@@ -64,14 +64,14 @@
     </tr>
     <tr>
         <td>plugins</td>
-        <td>{platform: string, path: string}[]</td>
+        <td>({platform: string, path: string} | string)[]</td>
         <td>[]</td>
         <td>Список используемых плагинов.</td>
     </tr>
     <tr>
         <td>pluginsPath</td>
         <td>string</td>
-        <td>.</td>
+        <td>./plugins</td>
         <td>Путь к папке с плагинами.</td>
     </tr>
     <tr>
