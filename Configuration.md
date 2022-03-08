@@ -64,7 +64,7 @@ The server configuration can be defined:
     </tr>
     <tr>
         <td>plugins</td>
-        <td>{platform: string, path: string}[]</td>
+        <td>({platform: string, path: string} | string)[]</td>
         <td>[]</td>
         <td>List of plugins used.</td>
     </tr>
